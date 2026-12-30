@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmophile — Captured the Unseen | Photography Contest</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian:'#07090F', midnight:'#0E1320', surface:'#141B2D', gold:'#E5B96F', mist:'#A1ACC2', bone:'#F4F6FA' },
+          fontFamily: { sans:['Inter','system-ui','sans-serif'], serif:['Playfair Display','Georgia','serif'], mono:['JetBrains Mono','monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background:#07090F; color:#F4F6FA; }
+    .glass { background:rgba(20,27,45,0.75); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.08); }
+    .hero-bg {
+      background:
+        radial-gradient(1.5px 1.5px at 18% 22%, #fff 80%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 42% 14%, #fde68a 80%, transparent 100%),
+        radial-gradient(1px 1px at 68% 26%, #fff 80%, transparent 100%),
+        radial-gradient(2px 2px at 82% 18%, #e5b96f 80%, transparent 100%),
+        radial-gradient(1px 1px at 28% 38%, #cbd5e1 80%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 76% 42%, #fff 80%, transparent 100%),
+        radial-gradient(ellipse at 50% 0%, rgba(45,58,110,0.65) 0%, rgba(7,9,15,0.95) 68%),
+        linear-gradient(180deg, #0b1024 0%, #07090f 100%);
+    }
+    .gold-glow { box-shadow:0 0 36px -10px rgba(229,185,111,0.35); }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+  <div id="toast-box" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/75 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold"><i data-lucide="aperture" class="w-4 h-4"></i></span>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg">Cosmophile</span>
+          <span class="block text-[9px] tracking-[0.2em] uppercase text-gold/80">Captured the Unseen</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-mist">
+        <a href="#themes" class="hover:text-bone">Themes</a>
+        <a href="#prizes" class="hover:text-bone">Prizes</a>
+        <a href="#rules" class="hover:text-bone">Rules</a>
+        <a href="#timeline" class="hover:text-bone">Timeline</a>
+        <a href="#contact" class="hover:text-bone">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="btn-nav-login" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm rounded-full border border-white/15 hover:border-gold/50">Upload</button>
+        <button id="btn-nav-reg" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full bg-gold text-obsidian hover:bg-[#f0c780]">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero-bg relative min-h-[88vh] flex items-center justify-center pt-20 pb-14 px-4 text-center">
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs text-gold mb-6">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        Jan 1 – Jan 25, 2027 · Entry ₹18 / Person · Max 1,000 Spots
+      </div>
+      <h1 class="font-serif text-5xl sm:text-7xl font-bold mb-2">Cosmophile</h1>
+      <p class="font-serif italic text-xl sm:text-3xl text-gold mb-5">Captured the Unseen</p>
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-mist mb-8">Raw, unedited photography across scenery, night, street, mountains, nature, and sky. Strictly verified by professional photographers and AI-assisted analysis. All submissions remain private.</p>
+
+      <div class="max-w-md mx-auto mb-8">
+        <p id="cd-label" class="text-[10px] uppercase tracking-[0.2em] text-mist mb-2">Contest Opens In (Jan 1, 2027)</p>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="glass rounded-xl py-2.5"><div id="cd-d" class="font-mono text-2xl font-semibold">00</div><div class="text-[10px] text-mist">Days</div></div>
+          <div class="glass rounded-xl py-2.5"><div id="cd-h" class="font-mono text-2xl font-semibold">00</div><div class="text-[10px] text-mist">Hours</div></div>
+          <div class="glass rounded-xl py-2.5"><div id="cd-m" class="font-mono text-2xl font-semibold">00</div><div class="text-[10px] text-mist">Mins</div></div>
+          <div class="glass rounded-xl py-2.5"><div id="cd-s" class="font-mono text-2xl font-semibold text-gold">00</div><div class="text-[10px] text-mist">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button id="btn-hero-reg" type="button" class="px-6 py-3 rounded-full bg-gold text-obsidian font-semibold text-sm gold-glow hover:bg-[#f0c780]">Get Participant ID (₹18)</button>
+        <button id="btn-hero-up" type="button" class="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-bone text-sm hover:bg-white/15">Upload With ID &amp; Password</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="border-y border-white/10 bg-midnight">
+    <div class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
+      <div><div class="font-mono text-2xl font-semibold text-gold">₹6,000</div><div class="text-xs text-mist">Prize Pool</div></div>
+      <div><div class="font-mono text-2xl font-semibold text-emerald-400">₹18</div><div class="text-xs text-mist">Entry Fee</div></div>
+      <div><div class="font-mono text-2xl font-semibold"><span id="slots-used">0</span> / 1,000</div><div class="text-xs text-mist">COS0001–COS1000</div></div>
+      <div><div class="font-mono text-2xl font-semibold">Jan 1 – 25</div><div class="text-xs text-mist">Upload Window</div></div>
+      <div class="col-span-2 sm:col-span-1"><div class="font-mono text-2xl font-semibold">Jan 30</div><div class="text-xs text-mist">Winners Announced</div></div>
+    </div>
+  </section>
+
+  <!-- Themes -->
+  <section id="themes" class="py-16 max-w-6xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Categories</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold">What You Can Capture</h2>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-sm">
+      <div class="glass rounded-xl p-4"><i data-lucide="mountain" class="w-5 h-5 text-gold mx-auto mb-2"></i>Mountains</div>
+      <div class="glass rounded-xl p-4"><i data-lucide="moon-star" class="w-5 h-5 text-gold mx-auto mb-2"></i>Night</div>
+      <div class="glass rounded-xl p-4"><i data-lucide="lamp" class="w-5 h-5 text-gold mx-auto mb-2"></i>Street</div>
+      <div class="glass rounded-xl p-4"><i data-lucide="trees" class="w-5 h-5 text-gold mx-auto mb-2"></i>Nature</div>
+      <div class="glass rounded-xl p-4"><i data-lucide="cloud-sun" class="w-5 h-5 text-gold mx-auto mb-2"></i>Sky</div>
+      <div class="glass rounded-xl p-4"><i data-lucide="image" class="w-5 h-5 text-gold mx-auto mb-2"></i>Scenery</div>
+    </div>
+  </section>
+
+  <!-- Prizes -->
+  <section id="prizes" class="py-16 bg-midnight/60 border-y border-white/5 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Rewards</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold">₹6,000 Prize Pool</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 items-end text-center">
+        <div class="glass rounded-2xl p-6 order-2 md:order-1">
+          <div class="text-xs uppercase tracking-widest text-slate-300">2nd Place</div>
+          <div class="font-mono text-4xl font-bold mt-2">₹2,000</div>
+        </div>
+        <div class="glass rounded-2xl p-8 order-1 md:order-2 border-gold/60 gold-glow">
+          <div class="text-xs uppercase tracking-widest text-gold font-semibold">1st Place · Winner</div>
+          <div class="font-mono text-5xl font-bold text-gold mt-2">₹3,000</div>
+        </div>
+        <div class="glass rounded-2xl p-6 order-3">
+          <div class="text-xs uppercase tracking-widest text-amber-400">3rd Place</div>
+          <div class="font-mono text-4xl font-bold mt-2">₹1,000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="rules" class="py-16 max-w-6xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Integrity</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Strict Rules &amp; Approval</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mb-6">
+      <div class="glass rounded-2xl p-5 border-red-400/20"><h3 class="font-semibold text-red-300 mb-1">No Editing</h3><p class="text-xs text-mist">Raw camera output only. No filters, retouching, or heavy color grading.</p></div>
+      <div class="glass rounded-2xl p-5 border-red-400/20"><h3 class="font-semibold text-red-300 mb-1">No AI Images</h3><p class="text-xs text-mist">100% human-captured photographs. AI-generated or enhanced files are disqualified.</p></div>
+      <div class="glass rounded-2xl p-5 border-red-400/20"><h3 class="font-semibold text-red-300 mb-1">No Downloaded Images</h3><p class="text-xs text-mist">Must be your own original capture. Stock photos or reposts are rejected.</p></div>
+    </div>
+    <div class="glass rounded-2xl p-5 text-center text-xs sm:text-sm text-emerald-300 flex items-center justify-center gap-2">
+      <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+      Approved by professional photographers &amp; AI-assisted analysis. All submissions are strictly private.
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline" class="py-14 bg-midnight/50 border-y border-white/5 px-4">
+    <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="glass rounded-xl p-4"><div class="font-mono text-xs text-gold">JAN 1, 2027</div><div class="text-sm font-medium mt-1">Contest Opens</div></div>
+      <div class="glass rounded-xl p-4"><div class="font-mono text-xs text-gold">JAN 25, 2027</div><div class="text-sm font-medium mt-1">Uploads Close</div></div>
+      <div class="glass rounded-xl p-4"><div class="font-mono text-xs text-gold">JAN 26 – 29</div><div class="text-sm font-medium mt-1">AI + Jury Check</div></div>
+      <div class="glass rounded-xl p-4 border-emerald-400/40"><div class="font-mono text-xs text-emerald-400">JAN 30, 2027</div><div class="text-sm font-medium mt-1">Winners Announced</div></div>
+    </div>
+  </section>
+
+  <!-- Registration & Private Upload Portal -->
+  <section id="portal" class="py-16 max-w-3xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-2">Register &amp; Upload Portal</h2>
+      <p class="text-xs sm:text-sm text-mist">Get your ID (<span class="font-mono text-gold">COS0001</span>–<span class="font-mono text-gold">COS1000</span>) &amp; password after paying ₹18 via UPI. Photos are never shown to other participants.</p>
+    </div>
+
+    <div class="glass rounded-2xl overflow-hidden">
+      <div class="grid grid-cols-2 border-b border-white/10 text-sm">
+        <button id="tab-reg" type="button" class="py-3.5 font-semibold text-gold border-b-2 border-gold bg-gold/5">Register New ID</button>
+        <button id="tab-login" type="button" class="py-3.5 font-medium text-mist border-b-2 border-transparent">Upload With ID</button>
+      </div>
+
+      <!-- Register -->
+      <div id="panel-reg" class="p-5 sm:p-7">
+        <form id="reg-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <input id="reg-name" type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold" />
+            <input id="reg-email" type="email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold" />
+            <input id="reg-city" type="text" placeholder="City" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold" />
+            <select id="reg-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold">
+              <option>Scenery</option><option>Night</option><option>Street</option><option>Mountains</option><option>Nature</option><option>Sky</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/75 border border-gold/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs uppercase tracking-wider text-gold font-semibold">Pay ₹18 via UPI</span>
+              <span class="font-mono text-xl font-bold">₹18</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="flex-1 bg-surface border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between">
+                <span id="upi-id" class="font-mono text-sm text-gold font-semibold">cosmo0000@ptyes</span>
+                <button type="button" data-copy="upi-id" class="copy-btn text-xs px-2 py-1 rounded bg-white/10 hover:bg-white/20">Copy</button>
+              </div>
+              <a href="upi://pay?pa=cosmo0000@ptyes&pn=Cosmophile&am=18&cu=INR&tn=Cosmophile%20Entry%20Fee" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold text-center">Pay ₹18 in UPI App</a>
+            </div>
+            <input id="reg-utr" type="text" required minlength="6" placeholder="Enter 12-Digit UPI Transaction ID / UTR *" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 font-mono text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <label class="flex items-start gap-2 text-xs text-mist">
+            <input type="checkbox" required class="mt-0.5 accent-amber-400" />
+            I agree: no editing, no AI-generated images, no downloaded photos.
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-[#f0c780]">Confirm Payment &amp; Get Participant ID</button>
+        </form>
+
+        <div id="pass-box" class="hidden mt-5 p-5 rounded-xl bg-obsidian/90 border border-gold/50 space-y-3">
+          <div class="flex items-center justify-between text-xs"><span class="text-gold uppercase tracking-wider font-semibold">Your Participant Pass</span><span class="text-amber-300">Pending UPI Verify</span></div>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-surface p-3 rounded-lg flex justify-between items-center"><span class="font-mono font-bold text-gold" id="out-id">COS0001</span><button type="button" data-copy="out-id" class="copy-btn text-xs text-mist">Copy</button></div>
+            <div class="bg-surface p-3 rounded-lg flex justify-between items-center"><span class="font-mono font-bold" id="out-pwd"></span><button type="button" data-copy="out-pwd" class="copy-btn text-xs text-mist">Copy</button></div>
+          </div>
+          <button id="btn-go-upload" type="button" class="w-full py-2.5 rounded-lg bg-white/10 text-gold text-xs font-semibold">Proceed to Upload Portal →</button>
+        </div>
+      </div>
+
+      <!-- Login & Upload -->
+      <div id="panel-login" class="hidden p-5 sm:p-7">
+        <form id="login-form" class="space-y-3.5 max-w-sm mx-auto">
+          <input id="login-id" type="text" required placeholder="Participant ID (e.g. COS0001)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 font-mono uppercase text-sm focus:outline-none focus:border-gold" />
+          <input id="login-pwd" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 font-mono text-sm focus:outline-none focus:border-gold" />
+          <p id="login-err" class="hidden text-xs text-red-400"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm">Unlock Upload Form</button>
+        </form>
+
+        <div id="up-dash" class="hidden space-y-5">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <div><span id="dash-id" class="font-mono font-bold text-gold"></span> <span id="dash-name" class="text-xs text-mist ml-2"></span></div>
+            <button id="btn-logout" type="button" class="text-xs text-mist hover:text-bone">Sign Out</button>
+          </div>
+          <form id="up-form" class="space-y-3.5">
+            <input id="up-file" type="file" accept="image/*" required class="w-full text-xs text-mist file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-gold/20 file:text-gold" />
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="up-title" type="text" required placeholder="Photo Title *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold" />
+              <select id="up-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm focus:outline-none focus:border-gold">
+                <option>Scenery</option><option>Night</option><option>Street</option><option>Mountains</option><option>Nature</option><option>Sky</option>
+              </select>
+              <input id="up-loc" type="text" placeholder="Location Taken" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm" />
+              <input id="up-cam" type="text" placeholder="Camera / Phone Model" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-white/15 text-sm" />
+            </div>
+            <label class="flex items-start gap-2 text-xs text-mist"><input type="checkbox" required class="mt-0.5 accent-amber-400" />I confirm this photo has NO editing, NO AI, and is NOT downloaded.</label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm">Submit Privately for AI + Jury Review</button>
+          </form>
+          <div id="my-subs" class="space-y-2 pt-3 border-t border-white/10 text-xs text-mist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-12 border-t border-white/10 px-4">
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <h2 class="font-serif text-2xl sm:text-3xl">Contact &amp; Enquiries</h2>
+      <div class="grid sm:grid-cols-2 gap-3 text-sm">
+        <a href="mailto:razz818178@gmail.com" class="glass rounded-xl p-4 hover:border-gold/50 transition font-mono text-xs sm:text-sm">razz818178@gmail.com</a>
+        <a href="https://instagram.com/cosmo._.0000" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-4 hover:border-gold/50 transition font-mono text-xs sm:text-sm">IG: cosmo._.0000</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-mist px-4">
+    Cosmophile · Captured the Unseen · Entry ₹18 · Jan 1–25, 2027 ·
+    <button id="btn-open-admin" type="button" class="underline hover:text-gold ml-1">Organizer Admin</button>
+  </footer>
+
+  <!-- Private Organizer Admin Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[95] bg-obsidian/95 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto glass rounded-2xl border-gold/30 overflow-hidden my-4">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-lg">Organizer Admin Panel</h3>
+          <p id="adm-mode" class="text-[11px] text-amber-300">Demo Mode (paste Supabase keys to go live)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adm-logout" type="button" class="hidden px-3 py-1 rounded-full border border-white/15 text-xs">Sign Out</button>
+          <button id="adm-close" type="button" class="px-3 py-1 rounded-full bg-white/10 text-xs">Close</button>
+        </div>
+      </div>
+
+      <form id="adm-login-form" class="p-6 max-w-sm mx-auto space-y-3">
+        <input id="adm-email" type="email" value="razz818178@gmail.com" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+        <input id="adm-pwd" type="password" required placeholder="Admin Password" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm" />
+        <p id="adm-err" class="hidden text-xs text-red-400"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gold text-obsidian font-semibold text-sm">Unlock Dashboard</button>
+      </form>
+
+      <div id="adm-dash" class="hidden p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button id="adm-tab-u" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold text-obsidian">Contestants &amp; UTRs</button>
+            <button id="adm-tab-p" type="button" class="px-3.5 py-1.5 rounded-full text-xs border border-white/15 text-mist">Private Photos</button>
+          </div>
+          <button id="adm-csv" type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 text-xs">Export CSV</button>
+        </div>
+        <div id="adm-u-box" class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full text-left text-xs min-w-[600px]">
+            <thead class="bg-midnight text-mist"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">UTR</th><th class="p-3">Status</th><th class="p-3 text-right">Action</th></tr></thead>
+            <tbody id="adm-u-body" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+        <div id="adm-p-box" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // PASTE YOUR FREE SUPABASE KEYS HERE (from Project Settings -> API)
+    // ============================================================
+sb_publishable_ZsR_nEE6AEb7UvyGyZcTrA_N9aHjfhE
+    (function () {
+      const sb = (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase)
+        ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+        : null;
+      if (sb) {
+        const m = document.getElementById('adm-mode');
+        m.textContent = 'Live Supabase Connected';
+        m.className = 'text-[11px] text-emerald-400';
+      }
+
+      const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+      const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const esc = (s) => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const genPwd = () => Array.from({length:8}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*55)]).join('');
+
+      let users = read('cos_u', []), subs = read('cos_s', []), me = read('cos_me', null);
+      let admUsers = [], admPhotos = [];
+
+      function toast(msg, err) {
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto text-xs px-3.5 py-2.5 rounded-xl border ${err?'bg-red-950/90 border-red-500/40 text-red-200':'bg-midnight/95 border-gold/40 text-bone'}`;
+        el.textContent = msg;
+        document.getElementById('toast-box').appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      async function refreshCount() {
+        if (sb) { try { const { data } = await sb.rpc('get_registration_count'); if (typeof data === 'number') { document.getElementById('slots-used').textContent = data; return; } } catch {} }
+        document.getElementById('slots-used').textContent = users.length;
+      }
+
+      function tick() {
+        const now = Date.now(), s = new Date('2027-01-01T00:00:00+05:30').getTime(), e = new Date('2027-01-25T23:59:59+05:30').getTime(), a = new Date('2027-01-30T18:00:00+05:30').getTime();
+        const t = now < s ? s : now < e ? e : now < a ? a : now;
+        document.getElementById('cd-label').textContent = now < s ? 'Contest Opens In (Jan 1, 2027)' : now < e ? 'Submissions Close In (Jan 25, 2027)' : now < a ? 'Winners Announced In (Jan 30, 2027)' : 'Winners Announced';
+        const d = Math.max(0, t - now);
+        document.getElementById('cd-d').textContent = String(Math.floor(d/86400000)).padStart(2,'0');
+        document.getElementById('cd-h').textContent = String(Math.floor(d/3600000)%24).padStart(2,'0');
+        document.getElementById('cd-m').textContent = String(Math.floor(d/60000)%60).padStart(2,'0');
+        document.getElementById('cd-s').textContent = String(Math.floor(d/1000)%60).padStart(2,'0');
+      }
+
+      function showTab(t) {
+        const r = t === 'reg';
+        document.getElementById('panel-reg').classList.toggle('hidden', !r);
+        document.getElementById('panel-login').classList.toggle('hidden', r);
+        document.getElementById('tab-reg').className = r ? 'py-3.5 font-semibold text-gold border-b-2 border-gold bg-gold/5' : 'py-3.5 font-medium text-mist border-b-2 border-transparent';
+        document.getElementById('tab-login').className = !r ? 'py-3.5 font-semibold text-gold border-b-2 border-gold bg-gold/5' : 'py-3.5 font-medium text-mist border-b-2 border-transparent';
+        if (!r) renderMe();
+      }
+      const goPortal = (t) => { showTab(t); document.getElementById('portal').scrollIntoView({behavior:'smooth'}); };
+
+      ['btn-nav-reg','btn-hero-reg'].forEach(i => document.getElementById(i).onclick = () => goPortal('reg'));
+      ['btn-nav-login','btn-hero-up'].forEach(i => document.getElementById(i).onclick = () => goPortal('login'));
+      document.getElementById('tab-reg').onclick = () => showTab('reg');
+      document.getElementById('tab-login').onclick = () => showTab('login');
+
+      document.querySelectorAll('.copy-btn').forEach(b => b.onclick = () => {
+        const txt = document.getElementById(b.dataset.copy).textContent;
+        (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => toast('Copied: ' + txt)).catch(() => toast('Select & copy manually', true));
+      });
+
+      let issued = null;
+      document.getElementById('reg-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim(), email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const city = document.getElementById('reg-city').value.trim(), cat = document.getElementById('reg-cat').value, utr = document.getElementById('reg-utr').value.trim();
+        let pwd = genPwd(), id = '';
+        if (sb) {
+          const { data, error } = await sb.rpc('register_participant', { p_name:name, p_email:email, p_city:city, p_category:cat, p_utr:utr, p_password:pwd });
+          if (error) return toast(error.message, true);
+          const row = Array.isArray(data) ? data[0] : data; id = row.participant_id; pwd = row.password;
+        } else {
+          id = 'COS' + String(users.length + 1).padStart(4, '0');
+          users.push({ id, password:pwd, name, email, city, category:cat, utr, paymentStatus:'Pending' }); write('cos_u', users);
+        }
+        issued = { id, pwd };
+        document.getElementById('out-id').textContent = id;
+        document.getElementById('out-pwd').textContent = pwd;
+        document.getElementById('pass-box').classList.remove('hidden');
+        e.target.reset(); refreshCount(); toast('Registered! ID: ' + id);
+      };
+      document.getElementById('btn-go-upload').onclick = () => {
+        if (issued) { document.getElementById('login-id').value = issued.id; document.getElementById('login-pwd').value = issued.pwd; }
+        showTab('login');
+      };
+
+      function renderMe() {
+        document.getElementById('login-form').classList.toggle('hidden', !!me);
+        document.getElementById('up-dash').classList.toggle('hidden', !me);
+        if (me) {
+          document.getElementById('dash-id').textContent = me.id;
+          document.getElementById('dash-name').textContent = me.name;
+          const mine = subs.filter(s => s.participantId === me.id);
+          document.getElementById('my-subs').innerHTML = mine.length
+            ? mine.map(s => `<div class="p-2.5 rounded-lg bg-obsidian border border-white/10 flex justify-between"><span>${esc(s.title)} (${esc(s.category)})</span><span class="text-gold">Private · Pending Review</span></div>`).join('')
+            : '<p class="italic">No photos uploaded yet.</p>';
+        }
+      }
+
+      document.getElementById('login-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('login-id').value.trim().toUpperCase(), pwd = document.getElementById('login-pwd').value.trim();
+        let found = null;
+        if (sb) {
+          const { data } = await sb.rpc('verify_participant_login', { p_participant_id:id, p_password:pwd });
+          const row = Array.isArray(data) ? data[0] : data;
+          if (row) found = { id:row.participant_id, name:row.full_name, password:pwd };
+        } else { found = users.find(u => u.id === id && u.password === pwd); }
+        const err = document.getElementById('login-err');
+        if (!found) { err.textContent = 'Invalid ID or Password.'; err.classList.remove('hidden'); return; }
+        err.classList.add('hidden'); me = found; write('cos_me', me); renderMe();
+      };
+      document.getElementById('btn-logout').onclick = () => { me = null; write('cos_me', null); renderMe(); };
+
+      document.getElementById('up-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('up-file').files[0];
+        if (!file || !me) return;
+        const title = document.getElementById('up-title').value.trim(), category = document.getElementById('up-cat').value;
+        const location = document.getElementById('up-loc').value.trim(), camera = document.getElementById('up-cam').value.trim();
+        if (sb) {
+          const path = `${me.id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+          const { error: uErr } = await sb.storage.from('contest-photos').upload(path, file);
+          if (uErr) return toast(uErr.message, true);
+          const { error: dErr } = await sb.from('submissions').insert({ participant_id:me.id, title, category, location, camera, storage_path:path });
+          if (dErr) return toast(dErr.message, true);
+        }
+        subs.unshift({ id:'s'+Date.now(), participantId:me.id, title, category, location, camera, status:'Pending Review' });
+        write('cos_s', subs); e.target.reset(); renderMe(); toast('Uploaded privately for review!');
+      };
+
+      // Admin
+      document.getElementById('btn-open-admin').onclick = () => document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('adm-close').onclick = () => document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('adm-login-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adm-email').value.trim().toLowerCase(), pwd = document.getElementById('adm-pwd').value;
+        const err = document.getElementById('adm-err');
+        if (email !== SUPABASE_CONFIG.adminEmail.toLowerCase()) { err.textContent = 'Access denied.'; err.classList.remove('hidden'); return; }
+        if (sb) { const { error } = await sb.auth.signInWithPassword({ email, password:pwd }); if (error) { err.textContent = error.message; err.classList.remove('hidden'); return; } }
+        err.classList.add('hidden');
+        document.getElementById('adm-login-form').classList.add('hidden');
+        document.getElementById('adm-dash').classList.remove('hidden');
+        document.getElementById('adm-logout').classList.remove('hidden');
+        loadAdmin();
+      };
+      document.getElementById('adm-logout').onclick = async () => {
+        if (sb) await sb.auth.signOut();
+        document.getElementById('adm-dash').classList.add('hidden');
+        document.getElementById('adm-logout').classList.add('hidden');
+        document.getElementById('adm-login-form').classList.remove('hidden');
+      };
+
+      async function loadAdmin() {
+        if (sb) {
+          const { data: u } = await sb.from('registrations').select('*').order('registered_at', { ascending:false });
+          const { data: p } = await sb.from('submissions').select('*').order('submitted_at', { ascending:false });
+          admUsers = (u||[]).map(r => ({ id:r.participant_id, name:r.full_name, email:r.email, utr:r.utr, status:r.payment_status }));
+          admPhotos = [];
+          for (const x of (p||[])) {
+            const { data: s } = await sb.storage.from('contest-photos').createSignedUrl(x.storage_path, 3600);
+            admPhotos.push({ id:x.id, pid:x.participant_id, title:x.title, cat:x.category, status:x.review_status, url:s?.signedUrl||'' });
+          }
+        } else {
+          admUsers = users.map(u => ({ id:u.id, name:u.name, email:u.email, utr:u.utr, status:u.paymentStatus||'Pending' }));
+          admPhotos = subs.map(s => ({ id:s.id, pid:s.participantId, title:s.title, cat:s.category, status:s.status, url:'' }));
+        }
+        document.getElementById('adm-u-body').innerHTML = admUsers.map(u => `<tr>
+          <td class="p-3 font-mono text-gold">${esc(u.id)}</td><td class="p-3">${esc(u.name)}</td><td class="p-3 font-mono">${esc(u.utr)}</td><td class="p-3">${esc(u.status)}</td>
+          <td class="p-3 text-right space-x-1"><button data-id="${esc(u.id)}" data-st="Paid" class="apay px-2 py-1 rounded bg-emerald-500/20 text-emerald-300">Paid</button><button data-id="${esc(u.id)}" data-st="Rejected" class="apay px-2 py-1 rounded bg-red-500/20 text-red-300">Reject</button></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="p-6 text-center text-mist">No entries yet.</td></tr>';
+        document.getElementById('adm-p-box').innerHTML = admPhotos.map(p => `<div class="bg-obsidian border border-white/10 rounded-xl p-3 space-y-2">
+          ${p.url ? `<img src="${p.url}" class="w-full h-40 object-cover rounded-lg" />` : `<div class="h-24 flex items-center justify-center text-xs text-mist bg-surface rounded-lg">Preview available in Live Supabase</div>`}
+          <div class="text-xs"><span class="font-mono text-gold">${esc(p.pid)}</span> · ${esc(p.title)} (${esc(p.status)})</div>
+          <div class="grid grid-cols-3 gap-1 text-[10px]">
+            <button data-id="${esc(p.id)}" data-st="Approved" class="arev py-1 rounded bg-emerald-500/20 text-emerald-300">Approve</button>
+            <button data-id="${esc(p.id)}" data-st="Flagged" class="arev py-1 rounded bg-red-500/20 text-red-300">Flag</button>
+            <button data-id="${esc(p.id)}" data-st="Winner" class="arev py-1 rounded bg-gold/20 text-gold">Winner</button>
+          </div></div>`).join('') || '<p class="text-xs text-mist col-span-full text-center py-6">No photos uploaded yet.</p>';
+      }
+
+      document.getElementById('adm-tab-u').onclick = () => { document.getElementById('adm-u-box').classList.remove('hidden'); document.getElementById('adm-p-box').classList.add('hidden'); };
+      document.getElementById('adm-tab-p').onclick = () => { document.getElementById('adm-p-box').classList.remove('hidden'); document.getElementById('adm-u-box').classList.add('hidden'); };
+      document.getElementById('adm-u-body').onclick = async (e) => {
+        const b = e.target.closest('.apay'); if (!b) return;
+        if (sb) await sb.from('registrations').update({ payment_status:b.dataset.st }).eq('participant_id', b.dataset.id);
+        else { const u = users.find(x => x.id === b.dataset.id); if (u) u.paymentStatus = b.dataset.st; write('cos_u', users); }
+        loadAdmin();
+      };
+      document.getElementById('adm-p-box').onclick = async (e) => {
+        const b = e.target.closest('.arev'); if (!b) return;
+        if (sb) await sb.from('submissions').update({ review_status:b.dataset.st }).eq('id', b.dataset.id);
+        else { const s = subs.find(x => x.id === b.dataset.id); if (s) s.status = b.dataset.st; write('cos_s', subs); }
+        loadAdmin();
+      };
+      document.getElementById('adm-csv').onclick = () => {
+        const csv = [['ID','Name','Email','UTR','Status'], ...admUsers.map(u => [u.id,u.name,u.email,u.utr,u.status])].map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'cosmophile_contestants.csv'; a.click();
+      };
+
+      refreshCount(); tick(); setInterval(tick, 1000);
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
